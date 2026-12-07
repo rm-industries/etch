@@ -4,8 +4,18 @@
 
 **Make your environment yours.**
 
-A portable, declarative environment manager for applying, composing, and sharing
-the configuration that makes a machine yours.
+Keep your developer setup in Git and preview changes before applying them.
+Etch groups dotfiles, packages, and editor settings into reusable modules.
+It runs on macOS, Linux, and native Windows with Python 3.9+ and no third-party Python dependencies.
+
+Try a preview from a fresh checkout on macOS or Linux:
+
+```sh
+HOME="$(mktemp -d)" ./etch plan --repo examples/minimal --profile developer
+```
+
+See the [Windows guide](docs/windows.md) for the native launcher.
+Etch is [MIT licensed](LICENSE).
 
 ## Development status
 

@@ -231,12 +231,19 @@ def render_plan(
         for selection in report.selections.values()
         for result in selection.actions
     )
-    summary = (
-        ", ".join(
-            "{} {}".format(count, status) for status, count in counts.items() if count
-        )
-        or "no actions"
-    )
+    labels = {
+        "change": ("change", "changes"),
+        "run": ("run", "runs"),
+        "skip": ("skipped", "skipped"),
+        "cleanup": ("cleanup", "cleanups"),
+        "errors": ("error", "errors"),
+        "deferred": ("deferred", "deferred"),
+    }
+    summary = ", ".join(
+        "{} {}".format(count, labels[status][count != 1])
+        for status, count in counts.items()
+        if count
+    ) or "no actions"
     lines.append("")
     lines.append("Plan summary: {}.".format(summary))
     lines.extend(
