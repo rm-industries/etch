@@ -241,7 +241,7 @@ def render_plan(
     }
     summary = (
         ", ".join(
-            "{} {}".format(count, labels[status][count != 1])
+            "{} {}".format(count, labels.get(status, (status, status))[count != 1])
             for status, count in counts.items()
             if count
         )

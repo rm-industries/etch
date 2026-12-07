@@ -11,7 +11,7 @@ It runs on macOS, Linux, and native Windows with Python 3.9+ and no third-party 
 Try a preview from a fresh checkout on macOS or Linux:
 
 ```sh
-HOME="$(mktemp -d)" ./etch plan --repo examples/minimal --profile developer
+HOME="$(mktemp -d)" ./etch plan --repo examples/minimal --profile developer --verbose
 ```
 
 To create your own configuration repository, start from the [Etch template](https://github.com/rm-industries/etch-template).
@@ -20,10 +20,12 @@ Etch is [MIT licensed](LICENSE).
 
 ## Development status
 
-Etch is being built. The checkout-local CLI supports fact and repository diagnostics and
+Etch is pre-1.0. The plugin and provider APIs can change before 1.0.
+The checkout-local CLI supports fact and repository diagnostics and
 non-mutating, provider-aware plans, including conditions, facts, dependency order
 and destination ownership checks. Staged `apply` refreshes declared facts and
-revalidates newly active work. Use `--jobs` for [resource-aware concurrency](docs/scheduling.md).
+revalidates newly active work. Completed changes stay in place after a failure.
+Etch has no automatic rollback. Use `--jobs` for [resource-aware concurrency](docs/scheduling.md).
 Further integrations are tracked in the [roadmap](https://github.com/rm-industries/etch/issues/2).
 Start with the [user documentation](docs/README.md) for commands, configuration,
 actions, and maintenance.

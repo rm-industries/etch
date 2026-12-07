@@ -87,3 +87,6 @@ by itself prove an earlier producer.
 
 Use `--timings` to measure provider checks without executing actions. It can be
 combined with `--verbose`; see [CLI output options](cli.md#output-performance-and-privilege).
+
+The plan summary counts inspected actions. The detailed plan lists actions excluded
+by selection conditions separately. Apply counts those exclusions as skipped.
