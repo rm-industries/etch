@@ -239,11 +239,14 @@ def render_plan(
         "errors": ("error", "errors"),
         "deferred": ("deferred", "deferred"),
     }
-    summary = ", ".join(
-        "{} {}".format(count, labels[status][count != 1])
-        for status, count in counts.items()
-        if count
-    ) or "no actions"
+    summary = (
+        ", ".join(
+            "{} {}".format(count, labels[status][count != 1])
+            for status, count in counts.items()
+            if count
+        )
+        or "no actions"
+    )
     lines.append("")
     lines.append("Plan summary: {}.".format(summary))
     lines.extend(

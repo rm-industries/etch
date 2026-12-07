@@ -14,6 +14,7 @@ Try a preview from a fresh checkout on macOS or Linux:
 HOME="$(mktemp -d)" ./etch plan --repo examples/minimal --profile developer
 ```
 
+To create your own configuration repository, start from the [Etch template](https://github.com/rm-industries/etch-template).
 See the [Windows guide](docs/windows.md) for the native launcher.
 Etch is [MIT licensed](LICENSE).
 
