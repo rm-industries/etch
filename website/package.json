@@ -41,8 +41,8 @@
     "@astrojs/markdown-satteri": "0.4.10",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
-    "@fontsource/fira-code": "^5.3.0",
-    "@fontsource/fira-sans": "^5.3.0",
+    "@fontsource/fira-code": "^5.3.1",
+    "@fontsource/fira-sans": "^5.3.1",
     "astro": "^7.4.14"
   },
   "devDependencies": {
