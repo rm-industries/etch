@@ -10,26 +10,30 @@ import Container from '../ui/Container.astro';
     <aside>
       <h2>{site.name}</h2>
       <p>{site.description}</p>
-      <p><a href="https://www.rm-industries.com/" class="link link-hover">Back to RM Industries</a></p>
-      <p>© {new Date().getFullYear()} {site.name}</p>
+      <p>
+        <a href="https://www.rm-industries.com/" class="link link-hover">
+          Back to RM Industries
+        </a>
+      </p>
+      <p>
+        © {new Date().getFullYear()} {site.name}
+      </p>
     </aside>
 
-    {
-      site.socialLinks.length > 0 && (
-        <nav aria-label="Social links">
-          <h2>Elsewhere</h2>
-          {site.socialLinks.map((item) => (
-            <a
-              href={resolveSiteHref(item.href)}
-              class="link link-hover"
-              target={isExternalHref(item.href) ? '_blank' : undefined}
-              rel={isExternalHref(item.href) ? 'noopener noreferrer' : undefined}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-      )
-    }
+    {site.socialLinks.length > 0 && (
+      <nav aria-label="Social links">
+        <h2>Elsewhere</h2>
+        {site.socialLinks.map((item) => (
+          <a
+            href={resolveSiteHref(item.href)}
+            class="link link-hover"
+            target={isExternalHref(item.href) ? '_blank' : undefined}
+            rel={isExternalHref(item.href) ? 'noopener noreferrer' : undefined}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    )}
   </Container>
 </footer>

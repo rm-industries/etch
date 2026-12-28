@@ -9,14 +9,30 @@ import { resolveSiteHref } from '../lib/paths';
     <article class="prose prose-h1:text-4xl prose-h1:leading-tight prose-h1:font-bold prose-h1:tracking-tight prose-h2:text-2xl md:prose-h1:text-5xl md:prose-h2:text-3xl mx-auto">
       <div class="badge badge-primary badge-outline text-base-content">About Etch</div>
       <h1>Configuration that belongs to you.</h1>
-      <p class="lead">Etch turns your environment configuration into small modules, deliberate profiles, and changes you can inspect before applying.</p>
+      <p class="lead">
+        Etch turns your environment configuration into small modules, deliberate profiles, and changes you can inspect
+        before applying.
+      </p>
       <h2>Portable by design</h2>
-      <p>The engine runs on Linux and macOS with Python 3.9 or newer and the standard library. Configuration is literal data. The engine and explicitly declared plugins can be pinned alongside your consumer repository.</p>
+      <p>
+        The engine runs on Linux and macOS with Python 3.9 or newer and the standard library. Configuration is literal
+        data. The engine and explicitly declared plugins can be pinned alongside your consumer repository.
+      </p>
       <h2>Clear boundaries</h2>
-      <p>Providers implement capabilities; plugins distribute providers. Etch can coordinate package-manager providers, but it is not a package registry, tool version manager, or remote dependency resolver. Imported modules become files you own.</p>
+      <p>
+        Providers implement capabilities; plugins distribute providers. Etch can coordinate package-manager providers,
+        but it is not a package registry, tool version manager, or remote dependency resolver. Imported modules become
+        files you own.
+      </p>
       <h2>Work in progress, visible in source</h2>
-      <p>Etch is under active development. The repository documents implemented behavior, compatibility limits, and remaining work. Review opaque commands and trusted plugin code before using them.</p>
-      <p><a href={resolveSiteHref('/docs/getting-started/')}>Start with the consumer template</a> or explore the <a href="https://github.com/rm-industries/etch/tree/main/docs">source documentation</a>.</p>
+      <p>
+        Etch is under active development. The repository documents implemented behavior, compatibility limits, and
+        remaining work. Review opaque commands and trusted plugin code before using them.
+      </p>
+      <p>
+        <a href={resolveSiteHref('/docs/getting-started/')}>Start with the consumer template</a> or explore the{' '}
+        <a href="https://github.com/rm-industries/etch/tree/main/docs">source documentation</a>.
+      </p>
     </article>
   </Container>
 </BaseLayout>

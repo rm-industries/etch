@@ -36,11 +36,21 @@ const publishedAt = article.data.publishedAt.toISOString();
   publishedTime={publishedAt}
 >
   <Container size="md" class="space-y-10 pt-10 pb-16">
-    <details class="rounded-box border border-base-300 p-4">
+    <details class="rounded-box border-base-300 border p-4">
       <summary class="cursor-pointer font-semibold">Browse documentation</summary>
       <nav aria-label="Documentation topics" class="mt-4">
         <ul class="grid gap-2 md:grid-cols-2">
-          {docs.map((doc) => <li><a class="link link-hover" href={resolveSiteHref(`/docs/${doc.id}/`)} aria-current={doc.id === article.id ? 'page' : undefined}>{doc.data.title}</a></li>)}
+          {docs.map((doc) => (
+            <li>
+              <a
+                class="link link-hover"
+                href={resolveSiteHref(`/docs/${doc.id}/`)}
+                aria-current={doc.id === article.id ? 'page' : undefined}
+              >
+                {doc.data.title}
+              </a>
+            </li>
+          ))}
         </ul>
       </nav>
     </details>
@@ -49,12 +59,22 @@ const publishedAt = article.data.publishedAt.toISOString();
       <h1>{article.data.title}</h1>
       <p class="lead">{article.data.description}</p>
       <div class="card-actions" aria-label="Doc tags">
-        {article.data.tags.map((tag) => <span class="badge badge-outline">{tag}</span>)}
+        {article.data.tags.map((tag) => (
+          <span class="badge badge-outline">{tag}</span>
+        ))}
       </div>
       {sections.length > 0 && (
-        <nav aria-label="On this page" class="not-prose my-6 rounded-box border border-base-300 p-4">
+        <nav aria-label="On this page" class="not-prose rounded-box border-base-300 my-6 border p-4">
           <p class="mb-3 font-semibold">On this page</p>
-          <ul class="space-y-2">{sections.map((section) => <li><a class="link link-hover" href={`#${section.slug}`}>{section.text}</a></li>)}</ul>
+          <ul class="space-y-2">
+            {sections.map((section) => (
+              <li>
+                <a class="link link-hover" href={`#${section.slug}`}>
+                  {section.text}
+                </a>
+              </li>
+            ))}
+          </ul>
         </nav>
       )}
       <Content />

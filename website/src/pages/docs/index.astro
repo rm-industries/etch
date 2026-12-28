@@ -1,9 +1,9 @@
 ---
 import Card from '../../components/ui/Card.astro';
 import Container from '../../components/ui/Container.astro';
+import { getDocumentationEntry } from '../../config/documentation';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getDocs } from '../../lib/docs';
-import { getDocumentationEntry } from '../../config/documentation';
 
 const docs = await getDocs({ includeDrafts: import.meta.env.DEV });
 const sections = [...new Set(docs.map((doc) => getDocumentationEntry(doc.id)!.section))];
@@ -14,23 +14,29 @@ const sections = [...new Set(docs.map((doc) => getDocumentationEntry(doc.id)!.se
     <header class="max-w-2xl space-y-3">
       <div class="badge badge-primary badge-outline text-base-content">Etch documentation</div>
       <h1 class="text-4xl leading-tight font-bold tracking-tight md:text-5xl">Docs</h1>
-      <p class="text-base leading-relaxed md:text-lg">Start with a consumer repository, compose your modules, and review changes before applying them.</p>
+      <p class="text-base leading-relaxed md:text-lg">
+        Start with a consumer repository, compose your modules, and review changes before applying them.
+      </p>
     </header>
 
     {sections.map((section) => (
       <section class="space-y-5" aria-label={section}>
         <h2 class="text-2xl font-semibold">{section}</h2>
         <div class="grid gap-6 md:grid-cols-2">
-          {docs.filter((doc) => getDocumentationEntry(doc.id)!.section === section).map((doc) => (
-            <Card href={`/docs/${doc.id}/`} size="lg">
-              <h3 class="card-title">{doc.data.title}</h3>
-              <p>{doc.data.description}</p>
-              <div class="card-actions" aria-label="Doc tags">
-                {doc.data.tags.map((tag) => <span class="badge badge-outline">{tag}</span>)}
-              </div>
-              {doc.data.draft && <div class="badge badge-warning">Draft preview</div>}
-            </Card>
-          ))}
+          {docs
+            .filter((doc) => getDocumentationEntry(doc.id)!.section === section)
+            .map((doc) => (
+              <Card href={`/docs/${doc.id}/`} size="lg">
+                <h3 class="card-title">{doc.data.title}</h3>
+                <p>{doc.data.description}</p>
+                <div class="card-actions" aria-label="Doc tags">
+                  {doc.data.tags.map((tag) => (
+                    <span class="badge badge-outline">{tag}</span>
+                  ))}
+                </div>
+                {doc.data.draft && <div class="badge badge-warning">Draft preview</div>}
+              </Card>
+            ))}
         </div>
       </section>
     ))}
