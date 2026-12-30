@@ -44,7 +44,7 @@ in `src/config/site.ts`.
 ## Website presentation
 
 Use the company site's action hierarchy: `btn-primary` for a section's main
-action (Get started, Use the template, Return home), `btn-outline` for peer
+action (Try Etch, Use the template, Return home), `btn-outline` for peer
 alternatives and pagination, and `btn-ghost` for utility controls such as Menu.
 Forge's matching adoption is tracked in `rm-industries/forge#227`.
 
@@ -83,7 +83,7 @@ fresh checkout, build the pinned Forge source with `npm ci --ignore-scripts` and
 node /path/to/forge/packages/create-forge/dist/index.mjs website \
   --repository-root . --yes --no-install --no-git \
   --name etch-website --site-name Etch --author 'RM Industries' \
-  --description 'Make your environment yours. A portable, declarative environment manager.' \
+  --description 'Manage dotfiles, packages, and editor settings in Git. Preview changes before applying them on macOS, Linux, and Windows.' \
   --url https://www.rm-industries.com/etch/ --repository rm-industries/etch
 ```
 

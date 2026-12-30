@@ -29,8 +29,7 @@ test('uses the same terminal frame and shell token colors on the home page and i
     await page.goto(resolvePreviewPath('/'));
     await page.locator('html').evaluate((element, value) => element.setAttribute('data-theme', value), theme);
     const homeColors = await page
-      .locator('.terminal')
-      .first()
+      .locator('#preview .terminal')
       .evaluate((terminal) => [
         getComputedStyle(terminal).backgroundColor,
         ...['command', 'option', 'argument'].map(

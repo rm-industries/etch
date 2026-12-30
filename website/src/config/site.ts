@@ -76,7 +76,8 @@ export const defineSiteConfig = (config: SiteConfig): Readonly<SiteConfig> =>
 
 export const site = defineSiteConfig({
   name: 'Etch',
-  description: 'Make your environment yours. A portable, declarative environment manager.',
+  description:
+    'Manage dotfiles, packages, and editor settings in Git. Preview changes before applying them on macOS, Linux, and Windows.',
   author: 'RM Industries',
   url: 'https://www.rm-industries.com/etch/',
   repository: 'rm-industries/etch',

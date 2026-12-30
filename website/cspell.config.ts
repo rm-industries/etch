@@ -5,6 +5,7 @@ export default defineConfig({
   ignorePaths: ['node_modules', 'dist', 'coverage', 'playwright-report', 'test-results', '.lighthouseci'],
   words: [
     'winget',
+    'mktemp',
     'mattpocock',
     'gitlinks',
     'Vundle',

@@ -11,18 +11,18 @@ import { resolveSiteHref } from '../lib/paths';
   <Container class="space-y-20 pb-20">
     <section class="grid grid-cols-1 items-center gap-12 py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:py-24">
       <div class="min-w-0 space-y-8">
-        <p class="font-mono text-sm font-medium tracking-[0.12em] uppercase">Etch / By RM Industries</p>
+        <p class="font-mono text-sm font-medium tracking-[0.12em] uppercase">Make your environment yours.</p>
         <div class="space-y-6">
           <h1 class="max-w-3xl text-4xl leading-tight font-bold tracking-tight text-balance md:text-5xl">
-            Make your environment yours.
+            Your developer environment, as code.
           </h1>
           <p class="max-w-xl text-base leading-relaxed md:text-lg">
-            A portable, declarative environment manager for applying, composing, and sharing the configuration that
-            makes a machine yours.
+            Manage dotfiles, packages, and editor settings in Git. Preview changes before applying them on macOS, Linux,
+            and Windows.
           </p>
           <div class="flex flex-wrap gap-3">
-            <a href={resolveSiteHref('/docs/getting-started/')} class="btn btn-primary">
-              Get started
+            <a href="#preview" class="btn btn-primary">
+              Try Etch
             </a>
             <a href="https://github.com/rm-industries/etch" class="btn btn-outline">
               View on GitHub
@@ -31,6 +31,38 @@ import { resolveSiteHref } from '../lib/paths';
         </div>
       </div>
       <WorkflowPreview />
+    </section>
+    <section id="preview" class="min-w-0 scroll-mt-24 space-y-5">
+      <h2 class="text-3xl font-bold">Try a preview</h2>
+      <p>
+        On macOS or Linux, use Git and Python 3.9+ to try the latest source. Etch has no third-party Python runtime
+        dependencies.
+      </p>
+      <Terminal>
+        <pre class="break-all whitespace-pre-wrap"><code><span class="terminal-command">git</span> <span class="terminal-argument">clone</span> <span class="terminal-argument">https://github.com/rm-industries/etch.git</span>
+<span class="terminal-command">cd</span> <span class="terminal-argument">etch</span>
+<span class="terminal-argument">HOME="$(mktemp -d)"</span> <span class="terminal-command">./etch</span> <span class="terminal-argument">plan</span> <span class="terminal-option">--repo</span> <span class="terminal-argument">examples/minimal</span> <span class="terminal-option">--profile</span> <span class="terminal-argument">developer</span> <span class="terminal-option">--verbose</span></code></pre>
+      </Terminal>
+      <p>
+        Expect two proposed links in a temporary home. Planning applies nothing and downloads no installers. It can run
+        inspection commands and load trusted plugins. Review code first, even in a temporary home.
+      </p>
+      <p>Etch is pre-1.0. Apply has no automatic rollback.</p>
+      <div class="flex flex-wrap gap-3">
+        <a class="btn btn-primary" href={resolveSiteHref('/docs/getting-started/')}>
+          Windows preview and setup
+        </a>
+        <a class="btn btn-outline" href="https://github.com/rm-industries/etch-template">
+          Use the template
+        </a>
+      </div>
+      <p>
+        <a class="link" href={resolveSiteHref('/etch-demo.gif')}>
+          Watch the demo (36 seconds)
+        </a>
+        . In a disposable macOS home, the plan proposes Git and launcher links. After explicit apply, the next plan
+        skips both.
+      </p>
     </section>
     <section class="border-base-300 space-y-10 border-t pt-10" aria-labelledby="workflow-title">
       <div class="max-w-2xl space-y-3">
@@ -46,45 +78,21 @@ import { resolveSiteHref } from '../lib/paths';
         <Card size="lg">
           <div class="border-primary border-l-4 pl-3 font-mono text-sm font-medium">01 / Describe</div>
           <h3 class="card-title">Small, portable modules</h3>
-          <p>Keep each capability with its configuration and assets. Compose the modules you need into a profile.</p>
+          <p>Version your Git dotfiles and VS Code extensions in separate modules. Group them in a work profile.</p>
         </Card>
         <Card size="lg">
           <div class="border-primary border-l-4 pl-3 font-mono text-sm font-medium">02 / Inspect</div>
-          <h3 class="card-title">Facts before actions</h3>
-          <p>
-            Use observed commands, versions, and platform facts to choose the right configuration. Review the plan
-            before applying.
-          </p>
+          <h3 class="card-title">Check the machine</h3>
+          <p>Etch checks facts such as the OS and installed tools. Review which actions run or skip on this machine.</p>
         </Card>
         <Card size="lg">
           <div class="border-primary border-l-4 pl-3 font-mono text-sm font-medium">03 / Apply</div>
           <h3 class="card-title">Explicit changes</h3>
           <p>
-            Providers declare ownership, dependencies, and shared resources. Completed declarative state becomes a no-op
-            on the next run.
+            Run apply when ready. Plugins add providers for tools like Homebrew on macOS or WinGet on Windows. Support
+            varies by platform. Tests simulate package commands.
           </p>
         </Card>
-      </div>
-    </section>
-    <section class="border-base-300 border-y" aria-labelledby="start-title">
-      <div class="grid items-start gap-6 py-10 lg:grid-cols-2">
-        <div class="space-y-5">
-          <h2 id="start-title" class="card-title text-3xl leading-tight font-bold tracking-tight md:text-4xl">
-            Start with one module.
-          </h2>
-          <p>
-            The consumer template includes a Git module, a developer profile, and a pinned engine. After cloning with
-            submodules, Python 3.9 or newer is the only Etch runtime dependency.
-          </p>
-          <a href="https://github.com/rm-industries/etch-template" class="btn btn-primary">
-            Use the template
-          </a>
-        </div>
-        <Terminal>
-          <pre data-prefix="$"><code><span class="terminal-command">./etch</span> <span class="terminal-argument">plan</span> <span class="terminal-option">--profile</span> <span class="terminal-argument">developer</span></code></pre>
-          <pre data-prefix="$"><code><span class="terminal-command">./etch</span> <span class="terminal-argument">apply</span> <span class="terminal-option">--profile</span> <span class="terminal-argument">developer</span></code></pre>
-          <pre data-prefix="$"><code><span class="terminal-command">./etch</span> <span class="terminal-argument">doctor</span> <span class="terminal-option">--profile</span> <span class="terminal-argument">developer</span></code></pre>
-        </Terminal>
       </div>
     </section>
   </Container>

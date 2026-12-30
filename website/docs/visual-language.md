@@ -29,7 +29,7 @@ navigation, and larger sizes for sharing.
 Use the shared DaisyUI terminal for website workflow illustrations and code.
 Group output by module, indent each destination beneath its module, and label
 illustrations as illustrative. A plan reports possible changes; the graphic
-must not imply that an action has run. The home illustration combines Git and
+must not imply that an action has run. The social card combines Git and
 Zsh modules and ends with “Nothing changed yet.”
 
 Fira Sans handles headings and prose; Fira Code handles commands, paths, and
