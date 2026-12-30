@@ -11,8 +11,15 @@ It runs on macOS, Linux, and native Windows with Python 3.9+ and no third-party 
 Try a preview from a fresh checkout on macOS or Linux:
 
 ```sh
+git clone https://github.com/rm-industries/etch.git
+cd etch
 HOME="$(mktemp -d)" ./etch plan --repo examples/minimal --profile developer --verbose
 ```
+
+Expect two proposed links in the temporary home. Planning may run probes and load trusted plugins.
+See [Getting started](https://www.rm-industries.com/etch/docs/getting-started/) or
+[watch the disposable-home demo](website/public/etch-demo.gif) (36 seconds, no audio).
+The first plan proposes two links, apply creates them, and the next plan skips both.
 
 To create your own configuration repository, start from the [Etch template](https://github.com/rm-industries/etch-template).
 See the [Windows guide](docs/windows.md) for the native launcher.

@@ -22,7 +22,7 @@ const fontFaces = await Promise.all(
 );
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
-  <title id="title">Etch — Make your environment yours.</title>
+  <title id="title">Etch — Your developer environment, as code.</title>
   <desc id="description">Etch's stacked-layer logo beside an illustrative, reviewable plan for Git and Zsh modules. Nothing changed yet.</desc>
   <!-- Generated with npm run assets:generate. Embedded fonts and logo keep this image self-contained. -->
   <rect width="1200" height="630" fill="${colors.base.hex}" />
@@ -31,9 +31,9 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
   <image x="72" y="58" width="80" height="80" href="data:image/svg+xml;base64,${logo}" />
   <g fill="${colors.text.hex}" font-family="Fira Sans">
     <text x="174" y="103" font-size="52" font-weight="700">Etch</text>
-    <text x="72" y="247" font-size="56" font-weight="700">Make your</text>
-    <text x="72" y="313" font-size="56" font-weight="700">environment yours.</text>
-    <text x="74" y="376" font-size="27">Modules you own.</text>
+    <text x="72" y="247" font-size="48" font-weight="700">Your developer</text>
+    <text x="72" y="313" font-size="48" font-weight="700">environment, as code.</text>
+    <text x="74" y="376" font-size="27">Dotfiles, packages, editor settings.</text>
     <text x="74" y="414" font-size="27">Changes you can review.</text>
   </g>
   <g fill="${colors.subtext1.hex}" font-family="Fira Code" font-size="16">

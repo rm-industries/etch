@@ -15,8 +15,14 @@ import { resolveSiteHref } from '../lib/paths';
       </p>
       <h2>Portable by design</h2>
       <p>
-        The engine runs on Linux and macOS with Python 3.9 or newer and the standard library. Configuration is literal
-        data. The engine and explicitly declared plugins can be pinned alongside your consumer repository.
+        The engine runs on Linux, macOS, and native Windows with Python 3.9 or newer and the standard library.
+        Configuration is literal data. The engine and explicitly declared plugins can be pinned alongside your consumer
+        repository.
+      </p>
+      <p>
+        Windows 11 x64 targets CPython 3.9–3.14. Applying symlinks requires Developer Mode or symlink privileges. Native
+        ARM64 and Windows Server remain unqualified. WSL follows Linux rules. See the
+        <a href={resolveSiteHref('/docs/windows/')}>Windows guide</a>.
       </p>
       <h2>Clear boundaries</h2>
       <p>
@@ -26,11 +32,11 @@ import { resolveSiteHref } from '../lib/paths';
       </p>
       <h2>Work in progress, visible in source</h2>
       <p>
-        Etch is under active development. The repository documents implemented behavior, compatibility limits, and
-        remaining work. Review opaque commands and trusted plugin code before using them.
+        Etch is pre-1.0. Apply has no automatic rollback. The repository documents implemented behavior, compatibility
+        limits, and remaining work. Review opaque commands and trusted plugin code before using them.
       </p>
       <p>
-        <a href={resolveSiteHref('/docs/getting-started/')}>Start with the consumer template</a> or explore the{' '}
+        <a href={resolveSiteHref('/docs/getting-started/')}>Try a preview</a> or explore the{' '}
         <a href="https://github.com/rm-industries/etch/tree/main/docs">source documentation</a>.
       </p>
     </article>

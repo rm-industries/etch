@@ -74,10 +74,10 @@ test('keeps the informative plan and decorative header mark accessible at every 
   ).toBe(true);
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', resolvePreviewPath('/logo.svg'));
 
-  const plan = page.getByRole('figure', { name: 'Illustrative Etch plan for a developer profile' });
-  await expect(plan).toContainText('git · 1 planned change');
-  await expect(plan).toContainText('zsh · 1 planned change');
-  await expect(plan).toContainText('Nothing changed yet.');
+  const plan = page.getByRole('figure', { name: 'Developer plan excerpt' });
+  await expect(plan).toContainText('CHANGE — Link');
+  await expect(plan).toContainText('Install VS Code extensions');
+  await expect(plan).toContainText('SKIP — Needs OS linux');
   for (const width of [320, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     for (const theme of ['latte', 'frappe', 'macchiato', 'mocha']) {

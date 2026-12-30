@@ -21,12 +21,17 @@ out of shared configuration.
 
 ## Review the example
 
-From the engine checkout:
+From a fresh engine checkout on macOS or Linux, copy the example and its
+two required plugins to a temporary directory. The plan depends on local tools
+and versions. The integration tests simulate Homebrew and VS Code commands.
 
 ```sh
-python3 -S etch validate --repo examples/developer
-python3 -S etch plan --repo examples/developer --profile developer
-python3 -S etch doctor --repo examples/developer --profile developer
+demo="$(mktemp -d)"
+cp -R examples/developer "$demo/profile"
+mkdir "$demo/profile/vendor"
+cp -R plugins/homebrew "$demo/profile/vendor/etch-homebrew"
+cp -R plugins/vscode "$demo/profile/vendor/etch-vscode"
+HOME="$(mktemp -d)" ./etch plan --repo "$demo/profile" --profile developer
 ```
 
 These commands can run version probes and declared plugin inspection. Do not
