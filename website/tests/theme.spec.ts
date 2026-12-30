@@ -53,15 +53,41 @@ test('uses the same terminal frame and shell token colors on the home page and i
   }
 });
 
-test('keeps documentation code within a small viewport', async ({ page }) => {
+test('keeps documentation code unwrapped, scrollable, and within a small viewport', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto(resolvePreviewPath('/docs/user-guide/'));
 
   const terminals = page.locator('.terminal');
   expect(await terminals.count()).toBeGreaterThan(0);
+  let foundHorizontalScroller = false;
   for (const terminal of await terminals.all()) {
-    expect(await terminal.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+    const metrics = await terminal.evaluate((element) => {
+      const pre = element.querySelector('pre');
+      if (!pre) throw new Error('Expected terminal code block');
+      return {
+        whiteSpace: getComputedStyle(pre).whiteSpace,
+        preScrolls: pre.scrollWidth > pre.clientWidth,
+        preOverflowX: getComputedStyle(pre).overflowX,
+        preTabIndex: pre.tabIndex,
+        terminalScrolls: element.scrollWidth > element.clientWidth,
+        terminalOverflowX: getComputedStyle(element).overflowX,
+        terminalTabIndex: element.tabIndex,
+      };
+    });
+
+    expect(metrics.whiteSpace).toBe('pre');
+    if (metrics.preScrolls) {
+      foundHorizontalScroller = true;
+      expect(['auto', 'scroll']).toContain(metrics.preOverflowX);
+      expect(metrics.preTabIndex).toBeGreaterThanOrEqual(0);
+    } else if (metrics.terminalScrolls) {
+      foundHorizontalScroller = true;
+      expect(['auto', 'scroll']).toContain(metrics.terminalOverflowX);
+      expect(metrics.terminalTabIndex).toBeGreaterThanOrEqual(0);
+      expect(metrics.preTabIndex).toBeLessThan(0);
+    }
   }
+  expect(foundHorizontalScroller).toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(
     true,
   );

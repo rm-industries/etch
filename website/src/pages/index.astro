@@ -39,9 +39,9 @@ import { resolveSiteHref } from '../lib/paths';
         dependencies.
       </p>
       <Terminal>
-        <pre class="break-all whitespace-pre-wrap"><code><span class="terminal-command">git</span> <span class="terminal-argument">clone</span> <span class="terminal-argument">https://github.com/rm-industries/etch.git</span>
-<span class="terminal-command">cd</span> <span class="terminal-argument">etch</span>
-<span class="terminal-argument">HOME="$(mktemp -d)"</span> <span class="terminal-command">./etch</span> <span class="terminal-argument">plan</span> <span class="terminal-option">--repo</span> <span class="terminal-argument">examples/minimal</span> <span class="terminal-option">--profile</span> <span class="terminal-argument">developer</span> <span class="terminal-option">--verbose</span></code></pre>
+        <pre data-prefix=" "><code><span class="terminal-command">git</span> <span class="terminal-argument">clone</span> <span class="terminal-argument">https://github.com/rm-industries/etch.git</span></code></pre>
+        <pre data-prefix=" "><code><span class="terminal-command">cd</span> <span class="terminal-argument">etch</span></code></pre>
+        <pre data-prefix=" "><code><span class="terminal-argument">HOME="$(mktemp -d)"</span> <span class="terminal-command">./etch</span> <span class="terminal-argument">plan</span> <span class="terminal-option">--repo</span> <span class="terminal-argument">examples/minimal</span> <span class="terminal-option">--profile</span> <span class="terminal-argument">developer</span> <span class="terminal-option">--verbose</span></code></pre>
       </Terminal>
       <p>
         Expect two proposed links in a temporary home. Planning applies nothing and downloads no installers. It can run
@@ -56,13 +56,24 @@ import { resolveSiteHref } from '../lib/paths';
           Use the template
         </a>
       </div>
-      <p>
-        <a class="link" href={resolveSiteHref('/etch-demo.gif')}>
-          Watch the demo (36 seconds)
-        </a>
-        . In a disposable macOS home, the plan proposes Git and launcher links. After explicit apply, the next plan
-        skips both.
-      </p>
+      <figure class="min-w-0 space-y-3" aria-label="Etch terminal demo">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset={resolveSiteHref('/etch-demo-poster.png')} />
+          <img
+            class="border-base-300 rounded-box w-full border"
+            src={resolveSiteHref('/etch-demo.gif')}
+            width="1200"
+            height="720"
+            alt="Etch terminal demo: the plan proposes two links in a disposable macOS home, apply creates them, and a second plan skips both."
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+        <figcaption class="text-sm">
+          Etch demo (30 seconds, no audio). In a disposable macOS home, the plan proposes two links, apply creates them,
+          and the next plan skips both. Paths are shortened for readability.
+        </figcaption>
+      </figure>
     </section>
     <section class="border-base-300 space-y-10 border-t pt-10" aria-labelledby="workflow-title">
       <div class="max-w-2xl space-y-3">

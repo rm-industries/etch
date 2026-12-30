@@ -64,9 +64,11 @@ to preserve contrast. Documentation prose uses the typography plugin with theme
 tokens for readable text, links, borders, and code.
 
 The illustrative workflow and Markdown code blocks share DaisyUI `mockup-code`
-through `src/lib/terminal.ts`. Custom terminal CSS only handles wrapping, code
-spacing, and syntax colors; DaisyUI owns the frame. Tailwind utilities handle
-responsive layouts, typography, and the cards' Etch brand borders.
+through `src/lib/terminal.ts`. Custom terminal CSS only adjusts code-block
+padding, disables DaisyUI's line prefix on highlighted Markdown blocks, and
+supplies syntax colors; DaisyUI owns the frame and horizontal scrolling.
+Terminal wrappers are keyboard-focusable scroll regions. Tailwind utilities
+handle responsive layouts, typography, and the cards' Etch brand borders.
 
 The [visual language guide](docs/visual-language.md) defines the logo's clear
 space, Etch's module-plan motif, and how to regenerate the social artwork.

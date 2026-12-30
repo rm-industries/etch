@@ -103,4 +103,9 @@ test('honors reduced-motion preferences', async ({ page }) => {
   expect(motionStyles.scrollBehavior).toBe('auto');
   expect(Number.parseFloat(motionStyles.animationDuration)).toBeLessThanOrEqual(0.001);
   expect(Number.parseFloat(motionStyles.transitionDuration)).toBeLessThanOrEqual(0.001);
+
+  const demoImage = page.getByRole('figure', { name: 'Etch terminal demo' }).locator('img');
+  await expect
+    .poll(() => demoImage.evaluate((element: HTMLImageElement) => element.currentSrc))
+    .toContain(resolvePreviewPath('/etch-demo-poster.png'));
 });

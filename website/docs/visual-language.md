@@ -41,6 +41,14 @@ link. Retain its empty alt text. The workflow figure is informative: retain its
 accessible label, readable plan text, and caption. Standalone SVGs have a title
 and description; social metadata provides descriptive image alt text.
 
+The homepage terminal demo is `public/etch-demo.gif`, a 30-second silent
+recording of real plan and apply output in a disposable home with shortened
+paths. Its reduced-motion alternative is the poster frame at
+`public/etch-demo-poster.png`. Both are embedded through a `<picture>` element
+at 1200 × 720 with descriptive alt text, lazy loading, and a visible caption
+that states the duration and shortened paths. Update the poster whenever the
+GIF changes so the still frame matches the demo.
+
 ## Social artwork
 
 The 1200 × 630 card pairs the identity and tagline with the same two-module
