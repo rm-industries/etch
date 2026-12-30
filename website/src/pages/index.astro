@@ -39,9 +39,9 @@ import { resolveSiteHref } from '../lib/paths';
         dependencies.
       </p>
       <Terminal>
-        <pre class="break-all whitespace-pre-wrap"><code>git clone https://github.com/rm-industries/etch.git
-cd etch
-HOME="$(mktemp -d)" ./etch plan --repo examples/minimal --profile developer --verbose</code></pre>
+        <pre class="break-all whitespace-pre-wrap"><code><span class="terminal-command">git</span> <span class="terminal-argument">clone</span> <span class="terminal-argument">https://github.com/rm-industries/etch.git</span>
+<span class="terminal-command">cd</span> <span class="terminal-argument">etch</span>
+<span class="terminal-argument">HOME="$(mktemp -d)"</span> <span class="terminal-command">./etch</span> <span class="terminal-argument">plan</span> <span class="terminal-option">--repo</span> <span class="terminal-argument">examples/minimal</span> <span class="terminal-option">--profile</span> <span class="terminal-argument">developer</span> <span class="terminal-option">--verbose</span></code></pre>
       </Terminal>
       <p>
         Expect two proposed links in a temporary home. Planning applies nothing and downloads no installers. It can run
