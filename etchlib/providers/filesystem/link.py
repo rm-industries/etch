@@ -74,19 +74,27 @@ def entries(config: Any, context: Context) -> tuple[Link, ...]:
                 scope,
             )
         )
-    if len({link.destination for link in result}) != len(result):
+    destinations = {link.destination for link in result}
+    if len(destinations) != len(result):
         raise ValueError("duplicate normalized link destinations")
     for link in result:
-        for other in result:
-            if link is not other and link.destination in other.destination.parents:
+        parent = link.destination.parent
+        while parent != parent.parent:
+            if parent in destinations:
                 raise ValueError("link destinations cannot contain one another")
-            if (
-                link.destination == other.source
-                or link.destination in other.source.parents
-            ):
-                raise ValueError(
-                    "link destination would replace a source in the same action"
-                )
+            parent = parent.parent
+    sources = {link.source for link in result}
+    source_ancestors = set()
+    for source in sources:
+        parent = source.parent
+        while parent != parent.parent:
+            source_ancestors.add(parent)
+            parent = parent.parent
+    for link in result:
+        if link.destination in sources or link.destination in source_ancestors:
+            raise ValueError(
+                "link destination would replace a source in the same action"
+            )
     return tuple(result)
 
 
@@ -194,6 +202,7 @@ class LinkProvider:
         )
 
     def apply(self, plan: Plan, context: Context) -> ApplyResult:
+        needed_results = []
         for link in plan.payload:
             if (
                 destination(str(link.destination), context.repo_root)
@@ -206,10 +215,10 @@ class LinkProvider:
                 else context.module_root
             )
             link.source.resolve().relative_to(root.resolve())
-            needed(link)
+            needed_results.append(needed(link))
         changed = []
-        for link in plan.payload:
-            if not needed(link):
+        for link, need in zip(plan.payload, needed_results):
+            if not need:
                 continue
             if link.create:
                 link.destination.parent.mkdir(parents=True, exist_ok=True)
