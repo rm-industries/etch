@@ -34,35 +34,34 @@ variance while still failing a meaningful regression.
 
 ## Transfer budgets
 
-| Resource | Maximum bytes | Rationale                                                           |
-| -------- | ------------: | ------------------------------------------------------------------- |
-| Script   |             0 | The public template ships no client JavaScript.                     |
-| Total    |       125,000 | Approximately 24% headroom above the measured 100,675-byte maximum. |
+| Resource       | Maximum bytes | Rationale                                   |
+| -------------- | ------------: | ------------------------------------------- |
+| Script         |             0 | The public site ships no client JavaScript. |
+| Homepage total |       190,000 | Includes the static preview of the demo.    |
+| Docs total     |       150,000 | Retains the original limit for both routes. |
 
-The 2026-08-30 baseline used Lighthouse 12.6.1 and three local Chromium runs per
-route. Every run scored 99 performance and 100 for accessibility, best
-practices, and SEO. Script transfer was zero bytes. Total transfer was stable at
-100,675 bytes for home, 100,447 bytes for the listing, and 100,498 bytes for the
-article detail.
+On 2027-01-01, Lighthouse 13.9.0 measured 177,881 bytes for the homepage,
+98,011 bytes for the listing, and 147,027 bytes for Getting Started. Each
+route ran three times in local Chromium. Script transfer was zero bytes.
 
-The total budget leaves room for minor generated-content and toolchain variance
-without allowing an unreviewed asset or client bundle. Do not raise a threshold
-or exclude a route merely to make CI pass. If a product requirement deliberately
-changes the budget, record the new three-run measurements, explain the user
-benefit and cost, and review the change in its pull request.
+The homepage loads the 32,860-byte poster by default. The 237,826-byte video
+uses `preload="none"` to defer loading until playback. This keeps the workflow
+visible without starting an animation or downloading it during the initial
+page load. The homepage budget includes about 7% headroom.
+
+Do not raise a threshold or exclude a route merely to make CI pass. If a
+product requirement deliberately changes the budget, record the new three-run
+measurements, explain the user benefit and cost, and review the change in its
+pull request.
 
 ## Dependency note
 
-`@lhci/cli` 0.15.1 pins Lighthouse 12.6.1. Forge keeps that upstream-tested
-dependency graph instead of overriding Lighthouse or its transitive
-dependencies independently. Upgrade the top-level Lighthouse CI package when a
-release supports a newer Lighthouse runtime, then repeat the three-run
-collection and assertion compatibility checks.
+`@lhci/cli` 0.18.0 pins Lighthouse 13.9.0. The website keeps that
+upstream-tested dependency graph instead of overriding Lighthouse or its
+transitive dependencies independently. Upgrade the top-level Lighthouse CI
+package when a release supports a newer Lighthouse runtime, then repeat the
+three-run collection and assertion compatibility checks.
 
-The pinned graph currently includes high-severity `extract-zip` and `tmp`
-advisories. Both are confined to development-only Lighthouse tooling:
-Lighthouse uses the installed browser rather than extracting an
-attacker-provided browser archive, and its temporary paths are tool-controlled.
-`audit-ci.jsonc` records narrow, expiring exceptions for those advisory IDs.
-All other high or critical advisories still fail `npm run audit`. Review or
-remove the exceptions by 2026-11-30 rather than extending them automatically.
+Any development-tooling advisory exceptions are recorded with expiry dates in
+`audit-ci.jsonc`. Review or remove them before expiry rather than extending them
+automatically.

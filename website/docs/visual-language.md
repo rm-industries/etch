@@ -41,6 +41,13 @@ link. Retain its empty alt text. The workflow figure is informative: retain its
 accessible label, readable plan text, and caption. Standalone SVGs have a title
 and description; social metadata provides descriptive image alt text.
 
+The homepage embeds `public/etch-demo.mp4`, a silent 30-second video using
+verified CLI excerpts from a disposable macOS home. Keep native controls,
+inline playback, and `preload="none"` without automatic playback. Display the static
+`public/etch-demo-poster.png` by default and explain the outcome in the caption.
+Keep the 1200 × 720 video, poster, and README animation (`public/etch-demo.gif`)
+in sync when updating the demo.
+
 ## Social artwork
 
 The 1200 × 630 card pairs the identity and tagline with the same two-module

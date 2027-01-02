@@ -92,6 +92,56 @@ test('keeps the informative plan and decorative header mark accessible at every 
   }
 });
 
+test('keeps spaces around inline links in prose', async ({ page }) => {
+  await page.goto(resolvePreviewPath('/'));
+  const planCaption = page.getByRole('figure', { name: 'Developer plan excerpt' }).locator('figcaption');
+  await expect(planCaption).toHaveText(
+    'macOS plan excerpt with paths shortened. Review the developer example. Results depend on installed tools.',
+  );
+
+  await page.goto(resolvePreviewPath('/about/'));
+  const windowsNote = page.getByRole('main').locator('p').filter({ hasText: 'Windows 11 x64' });
+  await expect(windowsNote).toHaveText(/WSL follows Linux rules\. See the Windows guide\./u);
+});
+
+test('embeds a terminal demo with a reduced-motion poster', async ({ page, request }) => {
+  const gifResponse = await request.get(resolvePreviewPath('/etch-demo.gif'));
+  expect(gifResponse.ok()).toBe(true);
+  expect(gifResponse.headers()['content-type']).toContain('image/gif');
+  const gif = await gifResponse.body();
+  expect(gif.subarray(0, 6).toString('ascii')).toBe('GIF89a');
+  expect(gif.readUInt16LE(6)).toBe(1200);
+  expect(gif.readUInt16LE(8)).toBe(720);
+  expect(gif.length).toBeLessThan(200_000);
+
+  const posterResponse = await request.get(resolvePreviewPath('/etch-demo-poster.png'));
+  expect(posterResponse.ok()).toBe(true);
+  expect(posterResponse.headers()['content-type']).toContain('image/png');
+  const poster = await posterResponse.body();
+  expect(poster.subarray(0, 8)).toEqual(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+  expect(poster.readUInt32BE(16)).toBe(1200);
+  expect(poster.readUInt32BE(20)).toBe(720);
+
+  await page.goto(resolvePreviewPath('/'));
+  const video = page.getByRole('figure', { name: 'Etch terminal demo' }).locator('video');
+  await expect(video).toHaveAttribute('poster', resolvePreviewPath('/etch-demo-poster.png'));
+  await expect(video).toHaveAttribute('src', resolvePreviewPath('/etch-demo.mp4'));
+  await expect(video).toHaveAttribute('preload', 'none');
+  await expect(video).toHaveJSProperty('controls', true);
+  await expect(video).toHaveJSProperty('paused', true);
+  await video.scrollIntoViewIfNeeded();
+  await video.evaluate((element: HTMLVideoElement) => element.play());
+  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(0);
+  await video.evaluate((element: HTMLVideoElement) => {
+    element.pause();
+    element.currentTime = 25;
+  });
+  await expect(video).toHaveJSProperty('seeking', false);
+  await expect(video).toHaveJSProperty('paused', true);
+  await expect(video).toHaveJSProperty('currentTime', 25);
+  await expect(video).toHaveJSProperty('duration', 30);
+});
+
 test('renders a self-contained social card with current logo, loaded Fira fonts, and artwork within its canvas', async ({
   page,
   request,

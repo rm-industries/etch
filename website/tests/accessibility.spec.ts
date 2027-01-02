@@ -77,7 +77,7 @@ test('keeps navigation available without horizontal overflow on small screens', 
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto(resolvePreviewPath('/'));
 
-  await page.locator('summary').click();
+  await page.locator('summary').filter({ hasText: 'Menu' }).click();
   await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toBeVisible();
   const hasHorizontalOverflow = await page.evaluate(
     () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
@@ -103,4 +103,8 @@ test('honors reduced-motion preferences', async ({ page }) => {
   expect(motionStyles.scrollBehavior).toBe('auto');
   expect(Number.parseFloat(motionStyles.animationDuration)).toBeLessThanOrEqual(0.001);
   expect(Number.parseFloat(motionStyles.transitionDuration)).toBeLessThanOrEqual(0.001);
+
+  const video = page.locator('main video');
+  await expect(video).toHaveJSProperty('paused', true);
+  await expect(video).toHaveJSProperty('autoplay', false);
 });

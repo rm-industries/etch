@@ -77,38 +77,6 @@ body {
   text-underline-offset: 0.1875rem;
 }
 
-.terminal pre {
-  width: auto;
-  padding-right: 1rem;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.terminal pre::before {
-  margin-right: 1rem;
-}
-
-.terminal pre[data-prefix] {
-  display: flex;
-}
-
-.terminal pre[data-prefix]::before {
-  flex: none;
-}
-
-.terminal pre[data-prefix] > code {
-  flex: 1;
-  min-width: 0;
-}
-
-.terminal pre.astro-code {
-  padding-left: 1.5rem;
-}
-
-.terminal pre.astro-code::before {
-  content: none;
-}
-
 .astro-code span {
   color: light-dark(oklch(from var(--shiki-light) calc(l * 0.7) c h), var(--shiki-dark));
 }
