@@ -8,25 +8,11 @@ from typing import List, Optional
 from etchlib import __version__
 from etchlib.config import load_repository
 from etchlib.config_format import format_repository
-from etchlib.config_validate import validate_repository
-from etchlib.core import core_registry
-from etchlib.diagnostics.doctor import diagnose
-from etchlib.diagnostics.facts import gather, render_facts
-from etchlib.diagnostics.render import render_doctor
-from etchlib.diagnostics.submodules import submodule_errors
 from etchlib.diagnostics.timing import Timings
-from etchlib.execution.render import render_apply
-from etchlib.execution.runner import apply_repository
-from etchlib.facts.repository import repository_facts
-from etchlib.importing.copy import import_module
 from etchlib.output import write_output
-from etchlib.planning.build import plan_repository
-from etchlib.planning.render import render_plan
 from etchlib.plugins.loader import load_plugins
 from etchlib.providers.errors import ProviderError
 from etchlib.providers.observations import FactState
-from etchlib.repository_update import update as update_repository
-from etchlib.submodules import update as update_submodules
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -118,6 +104,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.command is None:
         parser.print_help()
         return 0
+    # Formatting does not load consumer plugins or inspect/apply their actions.
+    # Other commands share a once-imported set of implementations, bound before
+    # any plugin code runs (also when main() is called more than once).
+    if args.command != "format":
+        from etchlib import cli_implementations as command_implementations
+
     timings = Timings() if getattr(args, "timings", False) else None
     try:
         if args.command == "update":
@@ -125,13 +117,13 @@ def main(argv: Optional[List[str]] = None) -> int:
                 "Updating consumer checkout in {}...".format(args.repo.resolve()),
                 flush=True,
             )
-            return update_repository(args.repo)
+            return command_implementations.update_repository(args.repo)
         if args.command == "submodules":
             write_output(
                 "Updating pinned submodules in {}...".format(args.repo.resolve()),
                 flush=True,
             )
-            return update_submodules(args.repo)
+            return command_implementations.update_submodules(args.repo)
         if args.command == "format":
             changed = format_repository(args.repo, check=args.check, files=args.files)
             if changed:
@@ -148,12 +140,12 @@ def main(argv: Optional[List[str]] = None) -> int:
                 write_output("Module and profile configuration is formatted.")
             return 1 if args.check and changed else 0
         if args.command == "validate":
-            validate_repository(args.repo)
+            command_implementations.validate_repository(args.repo)
             write_output("Configuration is valid.")
             return 0
         if args.command == "import":
             write_output(
-                import_module(
+                command_implementations.import_module(
                     args.repo,
                     args.source,
                     args.path,
@@ -177,31 +169,37 @@ def main(argv: Optional[List[str]] = None) -> int:
         if args.command in ("plan", "apply"):
             write_output("Preparing {}...".format(args.command), flush=True)
         if args.command == "doctor":
-            setup_errors = submodule_errors(args.repo)
+            setup_errors = command_implementations.submodule_errors(args.repo)
             if setup_errors:
                 for error in setup_errors:
                     write_output("Doctor: " + error, sys.stderr)
                 return 1
         repository = load_repository(args.repo, args.profile, args.modules)
         loaded = load_plugins(
-            repository.root, repository.defaults.get("plugins", []), core_registry()
+            repository.root,
+            repository.defaults.get("plugins", []),
+            command_implementations.core_registry(),
         )
         if args.command == "facts":
-            observations = gather(repository_facts(repository, loaded.registry))
-            write_output(render_facts(observations))
+            observations = command_implementations.gather(
+                command_implementations.repository_facts(repository, loaded.registry)
+            )
+            write_output(command_implementations.render_facts(observations))
             return (
                 1
                 if any(fact.state is FactState.ERROR for fact in observations.values())
                 else 0
             )
         if args.command == "doctor":
-            diagnosis = diagnose(repository, loaded.registry)
+            diagnosis = command_implementations.diagnose(repository, loaded.registry)
             write_output(
-                render_doctor(repository, loaded.registry, loaded.plugins, diagnosis)
+                command_implementations.render_doctor(
+                    repository, loaded.registry, loaded.plugins, diagnosis
+                )
             )
             return 1 if diagnosis.errors else 0
         if args.command == "apply":
-            applied = apply_repository(
+            applied = command_implementations.apply_repository(
                 repository,
                 loaded.registry,
                 allow_sudo=args.allow_sudo,
@@ -213,19 +211,23 @@ def main(argv: Optional[List[str]] = None) -> int:
                     "Applying {}...".format(module), flush=True
                 ),
             )
-            write_output(render_apply(applied))
+            write_output(command_implementations.render_apply(applied))
             return 0 if applied.succeeded else 1
         if args.command == "plan":
-            report = plan_repository(
+            report = command_implementations.plan_repository(
                 repository,
                 loaded.registry,
                 on_inspect=progress,
                 collect_errors=True,
-                store=repository_facts(
+                store=command_implementations.repository_facts(
                     repository, loaded.registry, timings.record if timings else None
                 ),
             )
-            write_output(render_plan(repository, report, loaded.plugins, args.verbose))
+            write_output(
+                command_implementations.render_plan(
+                    repository, report, loaded.plugins, args.verbose
+                )
+            )
             return 1 if report.errors or report.issues else 0
     except (ValueError, ProviderError, OSError) as exc:
         write_output("Etch: Error: {}".format(exc), sys.stderr)
