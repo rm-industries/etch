@@ -1,11 +1,18 @@
 # Accessibility review checklist
 
-This checklist records the manual accessibility review of the unmodified Forge
-template. Generated-project maintainers must repeat it after changing content,
-navigation, themes, components, or interactive behavior; replace the review
-record below with their own date, environment, results, and linked issues.
+## Etch website review · 2027-01-01
 
-## Baseline review
+Reviewed the homepage and Getting Started in Chromium at 1280 × 740 and
+320 × 740. The skip link focused the main landmark. On mobile, the arrow
+keys scrolled the focused terminal without moving the page horizontally.
+The plan, quickstart, and documentation code shared a 24px inset.
+
+The homepage shows a still by default. Enter displayed the inline demo and
+Space returned to the still. Its caption describes the result without requiring
+motion. The browser suite also checks this interaction with reduced motion,
+mobile navigation, all four themes, and representative routes.
+
+## Original Forge baseline
 
 - **Date:** 2026-08-30
 - **Environment:** Chromium via Playwright 1.62.1 against the production preview

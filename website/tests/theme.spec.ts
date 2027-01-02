@@ -53,6 +53,25 @@ test('uses the same terminal frame and shell token colors on the home page and i
   }
 });
 
+test('aligns the plan, quickstart and Docs code at the same inset', async ({ page }) => {
+  await page.goto(resolvePreviewPath('/'));
+  const insets = () =>
+    page
+      .locator('.terminal')
+      .evaluateAll((frames) =>
+        frames.map(
+          (frame) => frame.querySelector('code')!.getBoundingClientRect().left - frame.getBoundingClientRect().left,
+        ),
+      );
+  const home = await insets();
+  await page.goto(resolvePreviewPath('/docs/getting-started/'));
+  const docs = await insets();
+  expect(home).toHaveLength(2);
+  expect(docs.length).toBeGreaterThan(0);
+  expect(home[0]).toBeGreaterThan(0);
+  expect(new Set([...home, ...docs]).size).toBe(1);
+});
+
 test('keeps documentation code unwrapped, scrollable, and within a small viewport', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto(resolvePreviewPath('/docs/user-guide/'));

@@ -64,9 +64,9 @@ to preserve contrast. Documentation prose uses the typography plugin with theme
 tokens for readable text, links, borders, and code.
 
 The illustrative workflow and Markdown code blocks share DaisyUI `mockup-code`
-through `src/lib/terminal.ts`. Custom terminal CSS only adjusts code-block
-padding, disables DaisyUI's line prefix on highlighted Markdown blocks, and
-supplies syntax colors; DaisyUI owns the frame and horizontal scrolling.
+through `src/lib/terminal.ts`. Shared utilities set the same inset and hide
+the line prefix on all code blocks. Custom terminal CSS supplies syntax
+colors; DaisyUI owns the frame and horizontal scrolling.
 Terminal wrappers are keyboard-focusable scroll regions. Tailwind utilities
 handle responsive layouts, typography, and the cards' Etch brand borders.
 

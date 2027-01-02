@@ -1,6 +1,7 @@
 import type { ShikiConfig } from 'astro';
 
-export const terminalClasses = 'terminal mockup-code w-full min-w-0 bg-base-300 text-base-content shadow-xl';
+export const terminalClasses =
+  'terminal mockup-code w-full min-w-0 bg-base-300 text-base-content shadow-xl [&_pre]:pl-6 [&_pre]:before:hidden';
 
 export const terminalCodeBlocks = {
   name: 'etch:terminal-code-blocks',

@@ -77,7 +77,7 @@ test('keeps navigation available without horizontal overflow on small screens', 
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto(resolvePreviewPath('/'));
 
-  await page.locator('summary').click();
+  await page.locator('summary').filter({ hasText: 'Menu' }).click();
   await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toBeVisible();
   const hasHorizontalOverflow = await page.evaluate(
     () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
@@ -104,8 +104,5 @@ test('honors reduced-motion preferences', async ({ page }) => {
   expect(Number.parseFloat(motionStyles.animationDuration)).toBeLessThanOrEqual(0.001);
   expect(Number.parseFloat(motionStyles.transitionDuration)).toBeLessThanOrEqual(0.001);
 
-  const demoImage = page.getByRole('figure', { name: 'Etch terminal demo' }).locator('img');
-  await expect
-    .poll(() => demoImage.evaluate((element: HTMLImageElement) => element.currentSrc))
-    .toContain(resolvePreviewPath('/etch-demo-poster.png'));
+  await expect(page.getByRole('figure', { name: 'Etch terminal demo' }).locator('details')).not.toHaveAttribute('open');
 });

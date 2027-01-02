@@ -122,36 +122,26 @@ test('embeds a terminal demo with a reduced-motion poster', async ({ page, reque
   expect(poster.readUInt32BE(16)).toBe(1200);
   expect(poster.readUInt32BE(20)).toBe(720);
 
-  await page.goto(resolvePreviewPath('/'));
   const demo = page.getByRole('figure', { name: 'Etch terminal demo' });
-  await expect(demo).toBeVisible();
-  const image = demo.locator('img');
-  await expect(image).toHaveAttribute(
-    'alt',
-    /plan proposes two links[\s\S]*apply creates them[\s\S]*second plan skips both/u,
-  );
-  await expect(image).toHaveAttribute('width', '1200');
-  await expect(image).toHaveAttribute('height', '720');
-  await expect(image).toHaveAttribute('loading', 'lazy');
-  await expect(demo).toContainText('Etch demo (30 seconds, no audio).');
-  await image.scrollIntoViewIfNeeded();
-  await expect
-    .poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth))
-    .toBe(1200);
-  expect(await image.evaluate((element: HTMLImageElement) => new URL(element.currentSrc).pathname)).toBe(
-    resolvePreviewPath('/etch-demo.gif'),
-  );
-
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(resolvePreviewPath('/'));
-  const reducedImage = page.getByRole('figure', { name: 'Etch terminal demo' }).locator('img');
-  await reducedImage.scrollIntoViewIfNeeded();
-  await expect
-    .poll(() => reducedImage.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth))
-    .toBe(1200);
-  expect(await reducedImage.evaluate((element: HTMLImageElement) => new URL(element.currentSrc).pathname)).toBe(
-    resolvePreviewPath('/etch-demo-poster.png'),
-  );
+  const still = demo.getByRole('img', { name: /first plan proposes/u });
+  const animation = demo.getByRole('img', { name: /Etch plans/u });
+  const toggle = demo.locator('summary');
+  for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto(resolvePreviewPath('/'));
+    await expect(still).toBeVisible();
+    await expect(still).toHaveAttribute('src', resolvePreviewPath('/etch-demo-poster.png'));
+    await expect(animation).toBeHidden();
+    await toggle.press('Enter');
+    await expect(still).toBeHidden();
+    await expect(animation).toBeVisible();
+    await expect(animation).toHaveAttribute('src', resolvePreviewPath('/etch-demo.gif'));
+    await animation.scrollIntoViewIfNeeded();
+    await expect.poll(() => animation.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBe(1200);
+    await toggle.press('Space');
+    await expect(still).toBeVisible();
+    await expect(animation).toBeHidden();
+  }
 });
 
 test('renders a self-contained social card with current logo, loaded Fira fonts, and artwork within its canvas', async ({

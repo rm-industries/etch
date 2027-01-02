@@ -42,12 +42,12 @@ accessible label, readable plan text, and caption. Standalone SVGs have a title
 and description; social metadata provides descriptive image alt text.
 
 The homepage terminal demo is `public/etch-demo.gif`, a 30-second silent
-recording of real plan and apply output in a disposable home with shortened
-paths. Its reduced-motion alternative is the poster frame at
-`public/etch-demo-poster.png`. Both are embedded through a `<picture>` element
-at 1200 × 720 with descriptive alt text, lazy loading, and a visible caption
-that states the duration and shortened paths. Update the poster whenever the
-GIF changes so the still frame matches the demo.
+animation using verified CLI excerpts from a disposable macOS home. Show
+`public/etch-demo-poster.png` by default for everyone, including visitors who
+prefer reduced motion. A native disclosure swaps the still for the inline GIF
+on request. Keep both images at 1200 × 720 with descriptive alt text, lazy
+loading, and a caption explaining the omitted output. Update the poster
+whenever the GIF changes.
 
 ## Social artwork
 

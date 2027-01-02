@@ -77,14 +77,6 @@ body {
   text-underline-offset: 0.1875rem;
 }
 
-.terminal pre.astro-code {
-  padding-left: 1.5rem;
-}
-
-.terminal pre.astro-code::before {
-  content: none;
-}
-
 .astro-code span {
   color: light-dark(oklch(from var(--shiki-light) calc(l * 0.7) c h), var(--shiki-dark));
 }

@@ -34,26 +34,22 @@ variance while still failing a meaningful regression.
 
 ## Transfer budgets
 
-| Resource | Maximum bytes | Rationale                                                          |
-| -------- | ------------: | ------------------------------------------------------------------ |
-| Script   |             0 | The public template ships no client JavaScript.                    |
-| Total    |       290,000 | Approximately 6% headroom above the measured 272,426-byte maximum. |
+| Resource       | Maximum bytes | Rationale                                   |
+| -------------- | ------------: | ------------------------------------------- |
+| Script         |             0 | The public site ships no client JavaScript. |
+| Homepage total |       190,000 | Includes the static preview of the demo.    |
+| Docs total     |       150,000 | Retains the original limit for both routes. |
 
-The 2026-12-30 baseline used Lighthouse 13.9.0 and three local Chromium runs per
-route. Every run scored 100 performance and 100 for accessibility, best
-practices, and SEO. Script transfer was zero bytes. Total transfer was stable at
-272,426 bytes for home, 98,406 bytes for the listing, and 147,395 bytes for the
-article detail.
+On 2027-01-01, Lighthouse 13.9.0 measured 178,424 bytes for the homepage,
+98,500 bytes for the listing, and 147,516 bytes for Getting Started. Each
+route ran three times in local Chromium. Script transfer was zero bytes.
 
-The home page includes the embedded 30-second terminal demo at
-`public/etch-demo.gif` (127,040 bytes; 127,309 bytes including HTTP headers).
-The demo shows the real plan and apply workflow on the page instead of linking to
-a raw GIF. It accounts for the increase from the previous 147,395-byte maximum;
-the reduced-motion poster is only served when that preference is active. Lazy
-loading keeps the demo out of initial rendering work, while fonts, styles, and
-scripts are unchanged. The total budget leaves room for minor generated-content
-and toolchain variance without allowing another unreviewed asset or client
-bundle. Do not raise a threshold or exclude a route merely to make CI pass. If a
+The homepage loads the 32,860-byte poster by default. The 124,051-byte GIF
+loads when the visitor opens the demo in Chromium. This keeps the workflow
+visible without starting an animation or downloading it during the initial
+page load. The homepage budget includes about 6% headroom.
+
+Do not raise a threshold or exclude a route merely to make CI pass. If a
 product requirement deliberately changes the budget, record the new three-run
 measurements, explain the user benefit and cost, and review the change in its
 pull request.
