@@ -54,7 +54,7 @@ class FactStore:
         cached = self._cache.get(ref)
         if cached is None or cached.state is FactState.STALE:
             declaration = self._declarations[ref]
-            observations = MappingProxyType(deepcopy(self._cache))
+            observations = MappingProxyType(self._cache)
             context = replace(declaration.context, facts=observations)
             try:
                 result = gather_fact(
