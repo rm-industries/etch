@@ -258,19 +258,24 @@ jobs:
           version=${GITHUB_REF_NAME#v}
           read -r schema api < <(python3 -S -c 'from etchlib import SCHEMA_VERSION, PLUGIN_API_VERSION; print(SCHEMA_VERSION, PLUGIN_API_VERSION)')
           plugins=$(python3 -S - <<'PYTHON'
+          from plugins.claude.etch_plugin import PLUGIN as claude
           from plugins.codex.etch_plugin import PLUGIN as codex
           from plugins.homebrew.etch_plugin import PLUGIN as homebrew
           from plugins.macos_defaults.etch_plugin import PLUGIN as macos_defaults
+          from plugins.npm.etch_plugin import PLUGIN as npm
+          from plugins.uv.etch_plugin import PLUGIN as uv
           from plugins.vscode.etch_plugin import PLUGIN as vscode
           from plugins.windows_registry.etch_plugin import PLUGIN as windows_registry
+          from plugins.winget.etch_plugin import PLUGIN as winget
 
-          print(", ".join("{} {} (API {})".format(plugin["name"], plugin["version"], plugin["api"]) for plugin in (codex, homebrew, macos_defaults, vscode, windows_registry)))
+          bundles = (claude, codex, homebrew, macos_defaults, npm, uv, vscode, windows_registry, winget)
+          print(", ".join("{} {} (API {})".format(p["name"], p["version"], p["api"]) for p in bundles))
           PYTHON
           )
           notes="Supported: Linux and macOS, Python 3.9–3.14; Windows 11 x64, Python 3.9–3.14 under docs/windows.md. Configuration schema: ${schema}; plugin API: ${api}.
 
           Reference plugins: ${plugins}.
 
-          Known limits: Windows support is limited to the contract in docs/windows.md; no package solving, automatic engine or module updates, or general lifecycle hooks. Full compatibility details are in docs/compatibility.md at this tag."
+          Known limits: Windows support is limited to the contract in docs/windows.md; native WinGet verification is pending. No automatic rollback, package solving, automatic engine or module updates, or general lifecycle hooks. Full compatibility details are in docs/compatibility.md at this tag."
           gh release create "$GITHUB_REF_NAME" "etch-${version}.tar.gz" "etch-${version}.tar.gz.sha256" \
             --verify-tag --fail-on-no-commits --generate-notes --notes "$notes" --title "Etch ${version}"

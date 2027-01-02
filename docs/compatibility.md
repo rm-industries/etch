@@ -27,8 +27,9 @@ compatibility decision; changing the application version alone does not change
 either contract.
 
 Each external plugin has its own `PLUGIN.version` and `PLUGIN.api` metadata.
-The bundled Codex, Homebrew, macOS preferences and Windows Registry plugins declare
-version `0.1.0`; VS Code declares `0.2.0`. All use API 1. Their version is not derived from the Etch application
+The bundled Claude Code, Codex, Homebrew, macOS preferences, npm, uv, Windows
+Registry and WinGet plugins declare version `0.1.0`. VS Code declares `0.2.0`.
+All use API 1. Their version is not derived from the Etch application
 version. Consumers must pin and update an engine and each plugin deliberately;
 Etch does not solve plugin dependencies. Explicit consumer/submodule update
 commands synchronize recorded pins; they do not choose newer plugin releases. A plugin's API
@@ -64,7 +65,9 @@ automatically converted by the loader.
 ## Current limits
 
 Windows qualification does not cover ARM64, Windows Server, native EXE/MSI
-installers, batch commands or system Registry hives. Etch has no
+installers, batch commands or system Registry hives. The optional WinGet plugin
+has simulated command coverage only. Native verification is [pending](https://github.com/rm-industries/etch/issues/209).
+Etch has no
 package dependency solver, automatic engine or module updates, general lifecycle
 hooks, or automatic Dotbot translation.
 `import` copies one public Git module and does not apply it or import its
