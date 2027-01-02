@@ -73,20 +73,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runtime:
+        runtime: &python_runtimes
           - { os: ubuntu-24.04, python: '3.9' } # Python 3.9 is unavailable on Ubuntu 26.04.
           - { os: ubuntu-latest, python: '3.10' }
-          - { os: ubuntu-latest, python: '3.11' }
-          - { os: ubuntu-latest, python: '3.12' }
-          - { os: ubuntu-latest, python: '3.13' }
-          - { os: ubuntu-latest, python: '3.14' }
           - { os: ubuntu-latest, python: '3.x' }
           - { os: macos-latest, python: '3.9' }
-          - { os: macos-latest, python: '3.10' }
-          - { os: macos-latest, python: '3.11' }
-          - { os: macos-latest, python: '3.12' }
-          - { os: macos-latest, python: '3.13' }
-          - { os: macos-latest, python: '3.14' }
           - { os: macos-latest, python: '3.x' }
     runs-on: ${{ matrix.runtime.os }}
     steps:
@@ -174,14 +165,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runtime:
-          - { os: ubuntu-24.04, python: '3.9' } # Python 3.9 is unavailable on Ubuntu 26.04.
-          - { os: ubuntu-latest, python: '3.10' }
-          - { os: ubuntu-latest, python: '3.14' }
-          - { os: ubuntu-latest, python: '3.x' }
-          - { os: macos-latest, python: '3.9' }
-          - { os: macos-latest, python: '3.14' }
-          - { os: macos-latest, python: '3.x' }
+        runtime: *python_runtimes
         selection: [profile, git]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

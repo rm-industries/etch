@@ -16,9 +16,9 @@ supported platforms.
    schema and plugin API compatibility independently. Update reference-plugin
    metadata only when those plugins themselves change.
 3. Merge the change to `main`. Confirm the quality matrix passes on Linux and
-   macOS for Python 3.9–3.14, including reference-plugin integration tests.
+   macOS, including reference-plugin integration tests.
    Confirm the template consumer workflow passes for the developer profile
-   and standalone Git module on both OSes with Python 3.9 and 3.14. Confirm
+   and standalone Git module across the same [matrix](development.md). Confirm
    the release-candidate job builds the source archive twice with identical
    bytes and runs `--version`, `doctor`, and `plan` from the extracted copy.
 4. Create and push one immutable `vMAJOR.MINOR.PATCH` tag on that main commit.

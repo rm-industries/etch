@@ -157,8 +157,9 @@ The module forms above use the active environment's interpreter and are equivale
 to the `mypy` and `pytest` commands in the local workflow. Every test job also runs
 all three dependency-free commands in [Runtime isolation](#runtime-isolation).
 
-The test matrix runs Python 3.9, 3.10, 3.11, 3.12, 3.13 and 3.14 on both Linux and
-macOS. Every combination runs pytest, the isolated unittest suite and direct-source
+The shared test and template matrix runs Python 3.9 and the latest stable Python
+on Linux and macOS, plus Python 3.10 on Linux. Each engine test job runs
+pytest, the isolated unittest suite and direct-source
 version/doctor checks, including the vendored/submodule bootstrap proof. Each test
 job installs only pytest and its dependencies. A failing combination does not
 cancel the others, so all compatibility failures remain visible.
