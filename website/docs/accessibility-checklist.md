@@ -7,10 +7,10 @@ Reviewed the homepage and Getting Started in Chromium at 1280 × 740 and
 keys scrolled the focused terminal without moving the page horizontally.
 The plan, quickstart, and documentation code shared a 24px inset.
 
-The homepage shows a still by default. Enter displayed the inline demo and
-Space returned to the still. Its caption describes the result without requiring
-motion. The browser suite also checks this interaction with reduced motion,
-mobile navigation, all four themes, and representative routes.
+The demo starts paused and shows a static poster. Native video controls let
+visitors play, pause, and seek. The visible caption names both destinations
+and describes the result without requiring motion. The browser suite checks
+playback, seeking, reduced motion, navigation, and all four themes.
 
 ## Original Forge baseline
 

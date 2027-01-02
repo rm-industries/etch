@@ -41,13 +41,12 @@ link. Retain its empty alt text. The workflow figure is informative: retain its
 accessible label, readable plan text, and caption. Standalone SVGs have a title
 and description; social metadata provides descriptive image alt text.
 
-The homepage terminal demo is `public/etch-demo.gif`, a 30-second silent
-animation using verified CLI excerpts from a disposable macOS home. Show
-`public/etch-demo-poster.png` by default for everyone, including visitors who
-prefer reduced motion. A native disclosure swaps the still for the inline GIF
-on request. Keep both images at 1200 × 720 with descriptive alt text, lazy
-loading, and a caption explaining the omitted output. Update the poster
-whenever the GIF changes.
+The homepage embeds `public/etch-demo.mp4`, a silent 30-second video using
+verified CLI excerpts from a disposable macOS home. Keep native controls,
+inline playback, and `preload="none"` without automatic playback. Display the static
+`public/etch-demo-poster.png` by default and explain the outcome in the caption.
+Keep the 1200 × 720 video, poster, and README animation (`public/etch-demo.gif`)
+in sync when updating the demo.
 
 ## Social artwork
 

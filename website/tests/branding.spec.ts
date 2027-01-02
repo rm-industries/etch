@@ -122,26 +122,24 @@ test('embeds a terminal demo with a reduced-motion poster', async ({ page, reque
   expect(poster.readUInt32BE(16)).toBe(1200);
   expect(poster.readUInt32BE(20)).toBe(720);
 
-  const demo = page.getByRole('figure', { name: 'Etch terminal demo' });
-  const still = demo.getByRole('img', { name: /first plan proposes/u });
-  const animation = demo.getByRole('img', { name: /Etch plans/u });
-  const toggle = demo.locator('summary');
-  for (const reducedMotion of ['no-preference', 'reduce'] as const) {
-    await page.emulateMedia({ reducedMotion });
-    await page.goto(resolvePreviewPath('/'));
-    await expect(still).toBeVisible();
-    await expect(still).toHaveAttribute('src', resolvePreviewPath('/etch-demo-poster.png'));
-    await expect(animation).toBeHidden();
-    await toggle.press('Enter');
-    await expect(still).toBeHidden();
-    await expect(animation).toBeVisible();
-    await expect(animation).toHaveAttribute('src', resolvePreviewPath('/etch-demo.gif'));
-    await animation.scrollIntoViewIfNeeded();
-    await expect.poll(() => animation.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBe(1200);
-    await toggle.press('Space');
-    await expect(still).toBeVisible();
-    await expect(animation).toBeHidden();
-  }
+  await page.goto(resolvePreviewPath('/'));
+  const video = page.getByRole('figure', { name: 'Etch terminal demo' }).locator('video');
+  await expect(video).toHaveAttribute('poster', resolvePreviewPath('/etch-demo-poster.png'));
+  await expect(video).toHaveAttribute('src', resolvePreviewPath('/etch-demo.mp4'));
+  await expect(video).toHaveAttribute('preload', 'none');
+  await expect(video).toHaveJSProperty('controls', true);
+  await expect(video).toHaveJSProperty('paused', true);
+  await video.scrollIntoViewIfNeeded();
+  await video.evaluate((element: HTMLVideoElement) => element.play());
+  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.currentTime)).toBeGreaterThan(0);
+  await video.evaluate((element: HTMLVideoElement) => {
+    element.pause();
+    element.currentTime = 25;
+  });
+  await expect(video).toHaveJSProperty('seeking', false);
+  await expect(video).toHaveJSProperty('paused', true);
+  await expect(video).toHaveJSProperty('currentTime', 25);
+  await expect(video).toHaveJSProperty('duration', 30);
 });
 
 test('renders a self-contained social card with current logo, loaded Fira fonts, and artwork within its canvas', async ({

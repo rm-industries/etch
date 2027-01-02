@@ -104,5 +104,7 @@ test('honors reduced-motion preferences', async ({ page }) => {
   expect(Number.parseFloat(motionStyles.animationDuration)).toBeLessThanOrEqual(0.001);
   expect(Number.parseFloat(motionStyles.transitionDuration)).toBeLessThanOrEqual(0.001);
 
-  await expect(page.getByRole('figure', { name: 'Etch terminal demo' }).locator('details')).not.toHaveAttribute('open');
+  const video = page.locator('main video');
+  await expect(video).toHaveJSProperty('paused', true);
+  await expect(video).toHaveJSProperty('autoplay', false);
 });
